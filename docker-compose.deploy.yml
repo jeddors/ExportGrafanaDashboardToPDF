@@ -1,0 +1,16 @@
+services:
+  grafana-export-to-pdf:
+    image: atlas.rdm.local:5000/grafana-export-to-pdf:2.0.0
+    container_name: grafana-export-to-pdf
+    restart: unless-stopped
+    ports:
+      - "${EXPORT_SERVER_PORT:-3002}:${EXPORT_SERVER_PORT:-3002}"
+    network_mode: "host"
+    env_file:
+      - .env #NB ADD THIS TO OVERRIDE THE BUILT IN DEFAULT .ENV FILE
+    volumes:
+      - ./output:/usr/src/app/output
+      - ./debug:/usr/src/app/debug
+    environment:
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+      - EXPORT_SERVER_PORT=${EXPORT_SERVER_PORT:-3002}
